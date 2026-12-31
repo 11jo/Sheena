@@ -4,6 +4,12 @@ THEN
 	RESPONSE #100
 		CutSceneId(Player1)
 		FadeToColor([30.0],0)
+		Wait(1)
+		ActionOverride("K#CUTSHE",DestroySelf())
+		ActionOverride("K#ORC",DestroySelf())
+		ActionOverride("K#FIRKRA",DestroySelf())
+		ActionOverride("K#FIRMAG",DestroySelf())
+		FadeToColor([30.0],0)
 		Wait(3)
 		RestorePartyLocations()
 		MultiPlayerSync()

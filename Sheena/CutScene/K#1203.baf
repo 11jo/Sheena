@@ -1,4 +1,40 @@
 IF
+	Global("K#xplore","MYAREA",0)
+THEN
+	RESPONSE #100
+		SetGlobal("K#xplore","MYAREA",1)
+		CutSceneId(Player1)
+		CreateCreature("K#FIRKRA",[1377.1433],8)
+		CreateCreature("K#CUTSHE",[1307.1360],16)    
+		CreateCreature("K#FIRMAG",[1317.1370],16)
+		CreateCreature("K#ORC",[1287.1340],16)
+		Explore()
+		Wait(1)
+		MoveViewPoint([1430.1450],VERY_FAST)
+		FadeFromColor([30.0],0)
+		Wait(1)
+		ActionOverride("K#FIRKRA",StartDialog("K#FIRKRA","K#CUTSHE"))
+		EndCutSceneMode()
+END
+
+IF
+	Global("K#xplore","MYAREA",2)
+THEN
+	RESPONSE #100
+		SetGlobal("K#xplore","MYAREA",3)
+		StartCutSceneMode()
+		CutSceneId(Player1)
+		ActionOverride("K#CUTSHE",ApplySpellRES("K#POLYS","K#CUTSHE"))
+		Wait(1)
+		SmallWait(5)
+		DisplayStringHead("K#FIRKRA",@124)
+		ActionOverride("K#FIRKRA",ApplySpellRES("K#POLYD","K#FIRKRA"))
+		Wait(2)
+		StartCutScene("SHEMOV1b")
+END
+
+/*
+IF
 	Global("K#xplore","GLOBAL",0)
 THEN
 	RESPONSE #100
@@ -75,3 +111,4 @@ THEN
 		Wait(1)
 		StartCutScene("SHEMOV1b")
 END
+*/

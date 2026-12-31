@@ -104,7 +104,7 @@ END
 
 //SHEENA FIRST MEETING - POLYMORPHS INTO HUMAN WHEN FIRKRAAG DIES
 IF 
-Global("KH#SheenaExists","LOCALS",1)
+Global("KH#SheenaExists","MYAREA",1)
 Global("FirstForm","LOCALS",0)
 !See(Player1)
 THEN
@@ -114,7 +114,7 @@ ApplySpellRES("K#POLYS",Myself)
 END
 
 IF 
-	Global("KH#SheenaExists","LOCALS",1)
+	Global("KH#SheenaExists","MYAREA",1)
 	Global("FirstForm","LOCALS",1)
 	Global("SPRITE_IS_DEADFIRKRA02","GLOBAL",1)
 	OR(6)
@@ -126,7 +126,7 @@ IF
 		Detect(Player6)
 THEN
 	RESPONSE #100
-		SetGlobal("KH#SheenaExists","LOCALS",2)
+		SetGlobal("KH#SheenaExists","LOCALS",2) // Switch to LOCALS from MYAREA
 		SetGlobal("FirstForm","LOCALS",2)
 		ApplySpellRES("K#POLYB",Myself)
 END

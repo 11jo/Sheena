@@ -1,7 +1,7 @@
 BACKUP ~weidu_external/Sheena/backup~
 AUTHOR ~j_f_kalban@caramail.com~ // EE first update edvin@seznam.cz
 
-VERSION ~v2.6~
+VERSION ~v2.7~
 
 README ~Sheena/readme_Sheena.txt~
 
@@ -220,6 +220,9 @@ COMPILE EVALUATE_BUFFER ~Sheena/Dialogues/K#Sheen.d~
 COMPILE EVALUATE_BUFFER ~Sheena/Dialogues/K#BSheen.d~
 	USING ~weidu_external/Sheena/tra/autotra/%s/Sheena.tra~
 
+COMPILE EVALUATE_BUFFER ~Sheena/Dialogues/K#FIRKRA.d~
+	USING ~weidu_external/Sheena/tra/autotra/%s/Sheena.tra~
+
 
 //       ~Sheena/Dialogs/K#FLIRTS.d~//Now part of the J file
 //Compile her script
@@ -235,20 +238,33 @@ EXTEND_TOP ~KORGAN.bcs~ ~Sheena/scripts/K#Korg.baf~ //Banter
 EXTEND_TOP ~ANOMEN.bcs~ ~Sheena/scripts/K#ANOMEN.baf~ //Banter
 
 
-EXTEND_BOTTOM ~AR1202.bcs~ ~Sheena/Scripts/K#AR1202.baf~
+EXTEND_TOP ~AR1202.bcs~ ~Sheena/Scripts/K#AR1202.baf~
 
 //OPENING CUTSCENE BETWEEN SHEENA AND FIRKRAAG
 COPY ~Sheena/CutScene/K#FIRKRA.cre~ ~override/K#FIRKRA.cre~
 COPY ~Sheena/CutScene/K#FIRMAG.cre~ ~override/K#FIRMAG.cre~
+	WRITE_ASCII DIALOG ~K#FIRMAG~ (8)
 COPY ~Sheena/CutScene/K#ORC.cre~ ~override/K#ORC.cre~
 	WRITE_ASCII DEATHVAR ~K#ORC~ #32
 COPY ~Sheena/CutScene/K#CUTSHE.cre~ ~override/K#CUTSHE.cre~
+	SAY NAME1 @1
+	SAY NAME2 @1
+	WRITE_ASCII DIALOG ~K#CUTSHE~ (8)
+      LPF ADD_CRE_EFFECT
+      INT_VAR
+        opcode  = 268
+        target  = 0
+        parameter1   = 0
+        parameter2   = 0
+        timing  = 9       // Instant/Permanent - 9
+        probability1   = 100
+      END
 COPY ~Sheena/CutScene/K#1203.are~ ~override/K#1203.are~
 COPY ~Sheena/Spell/K#POLYD.spl~ ~override/K#POLYD.spl~
 
 EXTEND_TOP ~AR1202.bcs~ ~Sheena/Cutscene/K#1202.baf~
 
-//COMPILE EVALUATE_BUFFER ~Sheena/CutScene/SHEMOV1a.baf~
+COMPILE EVALUATE_BUFFER ~Sheena/CutScene/SHEMOV1a.baf~
 COMPILE EVALUATE_BUFFER ~Sheena/Cutscene/SHEMOV1b.baf~
 COMPILE EVALUATE_BUFFER ~Sheena/Cutscene/K#1203.baf~
 	USING ~weidu_external/Sheena/tra/autotra/%s/Sheena.tra~
@@ -269,7 +285,7 @@ APPEND ~interdia.2da~ ~K#Sheena      BSHEENA       BSHEEN25~
 	UNLESS ~K#Sheena~
 
 	// Variable used by FUNCTION GW_FIND_DLG_RESPONSE_STRING to find after which transition NPC will be recalled by Fate Spirit.
-			OUTER_SET fatesp_string = 83364  // Rasaad = @83364  = ~Amenez-moi Rasaad, le moine de la Conscience Solaire humain.~
+			OUTER_SET fatesp_string = 65022  // Valygar
 
 ACTION_IF GAME_IS ~eet~ BEGIN
   INCLUDE ~EET/other/EET_functions.tph~
